@@ -1,0 +1,129 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+readonly REPO_DIR="/var/lib/tactician-runner/actions-runner/_work/tft-meta-research/tft-meta-research"
+readonly API_ENV="/etc/tactician/tactician-api.env"
+readonly MCP_ENV="/etc/tactician/tactician-mcp.env"
+# The original NUC deployment ran Compose from ~/repos/tft-meta-research
+# without -p, so its containers belong to the directory's default project.
+readonly COMPOSE_PROJECT="tft-meta-research"
+readonly TUNNEL_UNIT="tactician-tunnel-client.service"
+readonly SERVICES=(tactician-api tactician-mcp)
+
+die() {
+  echo "ERROR: $*" >&2
+  exit 1
+}
+
+compose() {
+  docker compose --project-name "$COMPOSE_PROJECT" --project-directory "$REPO_DIR" "$@"
+}
+
+diagnostics() {
+  local exit_code=$?
+  if (( exit_code != 0 )); then
+    echo "::group::Deployment diagnostics"
+    compose ps || true
+    compose logs --no-color --tail=200 "${SERVICES[@]}" || true
+    echo "::endgroup::"
+  fi
+  exit "$exit_code"
+}
+trap diagnostics EXIT
+
+(( EUID == 0 )) || die "must run as root via the restricted sudo rule"
+(( $# == 1 )) || die "usage: tactician-deploy <40-character-main-commit-sha>"
+readonly TARGET_SHA="${1,,}"
+[[ "$TARGET_SHA" =~ ^[0-9a-f]{40}$ ]] || die "invalid commit SHA"
+[[ -d "$REPO_DIR/.git" ]] || die "Actions checkout missing: $REPO_DIR"
+[[ -r "$API_ENV" ]] || die "protected API environment is missing"
+[[ -r "$MCP_ENV" ]] || die "protected MCP environment is missing"
+
+exec 9>/run/lock/tactician-deploy.lock
+flock -n 9 || die "another deployment is already running"
+
+cd "$REPO_DIR"
+readonly GIT=(git -c "safe.directory=$REPO_DIR")
+readonly ORIGIN_URL="$("${GIT[@]}" remote get-url origin)"
+[[ "$ORIGIN_URL" == "https://github.com/ACassiusD/tactician" ||
+   "$ORIGIN_URL" == "https://github.com/ACassiusD/tactician.git" ]] ||
+  die "unexpected origin: $ORIGIN_URL"
+
+"${GIT[@]}" cat-file -e "$TARGET_SHA^{commit}"
+[[ "$("${GIT[@]}" rev-parse HEAD)" == "$TARGET_SHA" ]] ||
+  die "Actions checkout does not match requested SHA"
+[[ -z "$("${GIT[@]}" status --porcelain --untracked-files=no)" ]] ||
+  die "reviewed checkout has tracked changes"
+
+ln -sfn "$API_ENV" .env.production
+ln -sfn "$MCP_ENV" .env.mcp.production
+
+# Refuse to create a second project against occupied production ports. Only
+# already-running containers matter; a failed prior attempt may leave stopped
+# containers in another project, but they cannot own the loopback bindings.
+check_existing_compose_project() {
+  local service container_id project container_ids
+  for service in "${SERVICES[@]}"; do
+    container_ids="$(docker ps --filter "label=com.docker.compose.service=$service" --format '{{.ID}}')" ||
+      die "could not inspect running $service containers"
+    for container_id in $container_ids; do
+      project="$(docker inspect --format '{{index .Config.Labels "com.docker.compose.project"}}' "$container_id")" ||
+        die "could not inspect Compose project for $service container $container_id"
+      [[ "$project" == "$COMPOSE_PROJECT" ]] ||
+        die "running $service container $container_id belongs to Compose project '$project', expected '$COMPOSE_PROJECT'; refusing to create a second project"
+    done
+  done
+}
+check_existing_compose_project
+
+echo "Rebuilding only Tactician API and MCP at $TARGET_SHA..."
+compose up -d --build --force-recreate "${SERVICES[@]}"
+
+wait_healthy() {
+  local service="$1" container_id status
+  container_id="$(compose ps -q "$service")"
+  [[ -n "$container_id" ]] || die "$service container was not created"
+
+  for _ in {1..60}; do
+    status="$(docker inspect --format '{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}' "$container_id")"
+    case "$status" in
+      healthy) return 0 ;;
+      unhealthy|exited|dead) die "$service entered state: $status" ;;
+    esac
+    sleep 2
+  done
+  die "$service did not become healthy within 120 seconds"
+}
+
+for service in "${SERVICES[@]}"; do
+  wait_healthy "$service"
+done
+
+check_loopback_binding() {
+  local port="$1"
+  local listeners=()
+  mapfile -t listeners < <(ss -H -ltn "sport = :$port" | awk '{print $4}')
+  (( ${#listeners[@]} > 0 )) || die "nothing is listening on port $port"
+  for listener in "${listeners[@]}"; do
+    [[ "$listener" == "127.0.0.1:$port" ]] ||
+      die "port $port has non-loopback listener: $listener"
+  done
+}
+
+check_loopback_binding 8000
+check_loopback_binding 8001
+curl --fail --silent --show-error --max-time 10 http://127.0.0.1:8000/health >/dev/null
+curl --fail --silent --show-error --max-time 10 http://127.0.0.1:8001/health >/dev/null
+
+if systemctl list-unit-files "$TUNNEL_UNIT" --no-legend 2>/dev/null | grep -q "^$TUNNEL_UNIT"; then
+  if systemctl is-enabled --quiet "$TUNNEL_UNIT"; then
+    systemctl restart "$TUNNEL_UNIT"
+    systemctl is-active --quiet "$TUNNEL_UNIT" ||
+      die "$TUNNEL_UNIT did not return to active state"
+  fi
+fi
+
+echo "Deployment succeeded."
+echo "deployed_sha=$TARGET_SHA"
+compose ps
+trap - EXIT

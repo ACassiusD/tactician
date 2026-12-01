@@ -1,0 +1,71 @@
+name: Fetch creator teaching evidence
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/fetch-creator-knowledge.yml"
+      - "scripts/fetch_creator_knowledge.py"
+      - "scripts/ingest_research.py"
+      - "tactician/creator_knowledge.py"
+      - "tactician/coaching.py"
+      - "tactician/db.py"
+      - "data/coaching_exemplars.json"
+      - "config/creator_sources.json"
+      - "requirements.txt"
+  schedule:
+    - cron: "45 11 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: creator-teaching-cache
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate production database secret
+        shell: bash
+        env:
+          TACTICIAN_DATABASE_URL: ${{ secrets.TACTICIAN_DATABASE_URL }}
+        run: |
+          if [ -z "$TACTICIAN_DATABASE_URL" ]; then
+            echo "::error::TACTICIAN_DATABASE_URL is not configured"
+            exit 1
+          fi
+      - name: Align retry with current main
+        run: |
+          git fetch origin main
+          git checkout -B main origin/main
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Discover lessons and fetch timestamped transcripts
+        env:
+          SUPADATA_API_KEY: ${{ secrets.SUPADATA_API_KEY }}
+        run: python scripts/fetch_creator_knowledge.py --require-seed
+      - name: Retain caption status diagnostics even if the seed is unavailable
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: creator-caption-status
+          path: data/creator_manifest.json
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Publish cache safely
+        run: |
+          git config user.name "tft-meta-research-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python scripts/publish_research_cache.py
+      - name: Ingest creator evidence into Postgres
+        env:
+          TACTICIAN_DATABASE_URL: ${{ secrets.TACTICIAN_DATABASE_URL }}
+        run: python scripts/ingest_research.py --require-postgres --creator-only

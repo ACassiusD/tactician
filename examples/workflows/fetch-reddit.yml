@@ -1,0 +1,59 @@
+name: Fetch TFT Reddit evidence
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Every six hours, offset from the top of the hour.
+    - cron: "37 */6 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tactician-reddit-ingestion
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      REDDIT_USER_AGENT: "Tactician/0.7 GitHub Actions (+https://github.com/ACassiusD/tactician)"
+      REDDIT_SUBREDDITS: "CompetitiveTFT,TeamfightTactics"
+      REDDIT_POST_LIMIT: "10"
+      REDDIT_COMMENT_LIMIT: "200"
+      REDDIT_COMMENT_DEPTH: "8"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Validate production secrets
+        shell: bash
+        env:
+          TACTICIAN_DATABASE_URL: ${{ secrets.TACTICIAN_DATABASE_URL }}
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+        run: |
+          missing=0
+          for name in TACTICIAN_DATABASE_URL REDDIT_CLIENT_ID REDDIT_CLIENT_SECRET; do
+            if [ -z "${!name}" ]; then
+              echo "::error::$name is not configured"
+              missing=1
+            fi
+          done
+          exit "$missing"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Ingest bounded TFT discussions into Postgres
+        env:
+          TACTICIAN_DATABASE_URL: ${{ secrets.TACTICIAN_DATABASE_URL }}
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+        run: python scripts/fetch_reddit.py --require-postgres

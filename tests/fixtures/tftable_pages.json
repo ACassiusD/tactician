@@ -1,0 +1,80 @@
+{
+  "meta": {
+    "locale": "en-US",
+    "metaStats": {
+      "metadata": {
+        "patch": "18.3",
+        "ranked_tiers": ["CHALLENGER", "GRANDMASTER", "MASTER", "DIAMOND", "EMERALD"],
+        "total_sample_size": 1000,
+        "timestamp": "2026-09-23T11:24:05.002Z"
+      },
+      "winShare": {"sample_size": 100, "compositions": [{"slug": "dragon_95", "wins": 25}]},
+      "top4Share": {"sample_size": 500, "compositions": [{"slug": "dragon_95", "wins": 150}]}
+    }
+  },
+  "trends": {
+    "locale": "en-US",
+    "view": {
+      "dateColumns": ["2026-09-23"],
+      "versionDeltaMode": "version",
+      "versionDeltaWindowHint": "18.3, 18.2b",
+      "compositionRows": [{
+        "slug": "dark_ritual", "name": "dark_ritual", "playRate": "1.00%",
+        "playRateDelta": {"text": "+1.00%", "positive": true, "value": 0.01},
+        "avgPlacement": "4.00",
+        "avgPlacementDelta": {"text": "-", "positive": null, "value": null},
+        "avgPlacementValue": 4.00,
+        "versionDeltaAvg": {"text": "-0.25", "positive": true, "value": -0.25},
+        "versionDeltaPlay": {"text": "+0.20%", "positive": true, "value": 0.002},
+        "versionDeltaValue": -0.25,
+        "dateMetrics": [{"date": "2026-09-23", "avgPlacement": "4.00", "rank": null}]
+      }],
+      "compositionTrendUp": [{
+        "slug": "dark_ritual", "name": "dark_ritual", "playRate": "1.00%",
+        "playRateDelta": {"text": "+0.20%", "positive": true, "value": 0.002},
+        "winShare": null, "winShareDelta": null, "top4Share": null, "top4ShareDelta": null,
+        "avgPlacement": "4.00",
+        "avgPlacementDelta": {"text": "-0.25", "positive": true, "value": -0.25}
+      }],
+      "compositionTrendDown": [], "winshareTrendUp": [], "winshareTrendDown": []
+    }
+  },
+  "item-tierlist": {
+    "locale": "en-US",
+    "dataset": {
+      "metadata": {
+        "generated_at": "2026-09-23T07:10:47.625137-04:00",
+        "sub_metadata": {
+          "artifacts": {"scope": {"window_hours": 168, "min_sample": 50, "max_necessity": 0, "max_comps_per_artifact": 3}},
+          "emblems": {"scope": {"window_hours": 168, "min_sample": 50, "essential_freq": 0.5, "max_comps_per_artifact": 3}}
+        }
+      },
+      "tabs": {
+        "artifacts": {"rows": [{"artifact_id": "DA_Artifact_Dawncore", "comps": [{
+          "comp_id": "veigar_reroll", "item_strength": -1.25, "top_carrier_unit_id": "DA_18_Veigar",
+          "top_pair": {"item_ids": ["DA_HextechGunblade", "DA_JeweledGauntlet"]}
+        }]}]},
+        "emblems": {"rows": [{"artifact_id": "DA_18_EmblemExecutioner", "comps": [{
+          "comp_id": "elderwood_95", "item_strength": -0.9191, "top_carrier_unit_id": "DA_Draven18",
+          "top_pair": {"item_ids": ["DA_GuinsoosRageblade", "DA_KrakensFury"]}
+        }]}]}
+      }
+    }
+  },
+  "units": {
+    "locale": "en-US",
+    "view": {
+      "priorityMatrixRows": [{
+        "unitId": "DA_18_Akali_AD", "unitCost": 1, "unitPriority": null,
+        "buckets": {
+          "Core": [{"itemId": "DA_HandOfJustice", "necessity": 0.07, "priorityScore": null}],
+          "Optional": [{"itemId": "DA_Quicksilver", "necessity": 0, "priorityScore": null}],
+          "HighFrequency": [{"itemId": "DA_JeweledGauntlet", "necessity": -0.1, "priorityScore": null}]
+        },
+        "bisItemIds": null,
+        "artifacts": [{"itemId": "DA_Artifact_SeekersArmguard", "avgPlacement": 4.25}],
+        "coreCompStrengths": [{"comp_key": "solar_akali"}]
+      }]
+    }
+  }
+}

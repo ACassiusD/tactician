@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+# One-time NUC bootstrap. Reuses an existing tactician.yaml; never creates a
+# tunnel or reads/writes the runtime key value.
+set -Eeuo pipefail
+
+die() { echo "ERROR: $*" >&2; exit 1; }
+
+(( EUID == 0 )) || die "run as root with sudo"
+(( $# == 1 )) || die "usage: install-tactician-tunnel-service /absolute/path/to/tactician.yaml"
+readonly SOURCE_PROFILE="$1"
+[[ "$SOURCE_PROFILE" == /* && "${SOURCE_PROFILE##*/}" == tactician.yaml ]] ||
+  die "provide the existing absolute tactician.yaml path"
+[[ -f "$SOURCE_PROFILE" && ! -L "$SOURCE_PROFILE" ]] ||
+  die "existing tunnel profile is missing or is a symlink"
+grep -Eq "^[[:space:]]*api_key:[[:space:]]*['\"]?env:CONTROL_PLANE_API_KEY['\"]?[[:space:]]*$" "$SOURCE_PROFILE" ||
+  die "profile must reference CONTROL_PLANE_API_KEY, not embed a key"
+grep -Fq 'http://127.0.0.1:8001/mcp' "$SOURCE_PROFILE" ||
+  die "profile must use the existing loopback MCP endpoint"
+if grep -Eq 'sk-[A-Za-z0-9_-]+' "$SOURCE_PROFILE"; then
+  die "profile appears to contain an inline runtime key"
+fi
+
+systemd_version="$(systemctl --version | awk 'NR == 1 {print $2}')"
+[[ "$systemd_version" =~ ^[0-9]+$ ]] || die "could not determine systemd version"
+(( systemd_version >= 247 )) || die "systemd 247+ is required for LoadCredential"
+
+for client in /usr/local/bin/tunnel-client /usr/bin/tunnel-client; do
+  [[ ! -x "$client" ]] || { client_found=1; break; }
+done
+[[ "${client_found:-0}" == 1 ]] || die "tunnel-client binary is not installed"
+client_help="$("$client" run --help 2>&1)" ||
+  die "installed tunnel-client cannot show run options"
+[[ "$client_help" == *'--control-plane.api-key'* ]] ||
+  die "installed tunnel-client does not advertise the required API-key flag"
+
+curl --fail --silent --show-error --max-time 5 http://127.0.0.1:8001/health >/dev/null ||
+  die "existing local MCP service is not healthy"
+mapfile -t listeners < <(ss -H -ltn 'sport = :8001' | awk '{print $4}')
+(( ${#listeners[@]} > 0 )) || die "nothing is listening on port 8001"
+for listener in "${listeners[@]}"; do
+  [[ "$listener" == '127.0.0.1:8001' ]] ||
+    die "refusing non-loopback MCP listener: $listener"
+done
+
+readonly SERVICE_USER=tactician-tunnel
+readonly SERVICE_HOME=/var/lib/tactician-tunnel
+readonly PROFILE_TARGET="$SERVICE_HOME/.config/tunnel-client/tactician.yaml"
+readonly KEY_TARGET=/etc/tactician/tunnel-client.key
+readonly RUN_TARGET=/usr/local/libexec/tactician-tunnel-run
+readonly UNIT_TARGET=/etc/systemd/system/tactician-tunnel-client.service
+readonly SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+
+if ! getent passwd "$SERVICE_USER" >/dev/null; then
+  useradd --system --user-group --home-dir "$SERVICE_HOME" \
+    --shell /usr/sbin/nologin --no-create-home "$SERVICE_USER"
+fi
+[[ "$(getent passwd "$SERVICE_USER" | cut -d: -f6)" == "$SERVICE_HOME" ]] ||
+  die "existing $SERVICE_USER account has an unexpected home directory"
+[[ "$(getent passwd "$SERVICE_USER" | cut -d: -f7)" == /usr/sbin/nologin ]] ||
+  die "existing $SERVICE_USER account must be non-login"
+getent group "$SERVICE_USER" >/dev/null || die "service group is missing"
+[[ "$(id -nG "$SERVICE_USER")" == "$SERVICE_USER" ]] ||
+  die "service user must not belong to other groups"
+
+install -d -o "$SERVICE_USER" -g "$SERVICE_USER" -m 0700 \
+  "$SERVICE_HOME" "$SERVICE_HOME/.config" "$SERVICE_HOME/.config/tunnel-client"
+install -d -o root -g root -m 0750 /etc/tactician
+install -d -o root -g root -m 0755 /usr/local/libexec
+
+# Do not replace an already-provisioned profile, service, or helper silently.
+for pair in \
+  "$SOURCE_PROFILE:$PROFILE_TARGET" \
+  "$SCRIPT_DIR/tactician-tunnel-run:$RUN_TARGET" \
+  "$SCRIPT_DIR/tactician-tunnel-client.service.example:$UNIT_TARGET"; do
+  source_file="${pair%%:*}"
+  target_file="${pair#*:}"
+  if [[ -e "$target_file" ]] && ! cmp -s "$source_file" "$target_file"; then
+    die "existing $target_file differs; inspect it before replacing"
+  fi
+done
+
+install -o "$SERVICE_USER" -g "$SERVICE_USER" -m 0600 "$SOURCE_PROFILE" "$PROFILE_TARGET"
+install -o root -g root -m 0755 "$SCRIPT_DIR/tactician-tunnel-run" "$RUN_TARGET"
+install -o root -g root -m 0644 \
+  "$SCRIPT_DIR/tactician-tunnel-client.service.example" "$UNIT_TARGET"
+if [[ ! -e "$KEY_TARGET" ]]; then
+  install -o root -g root -m 0600 /dev/null "$KEY_TARGET"
+fi
+[[ -f "$KEY_TARGET" && ! -L "$KEY_TARGET" ]] || die "key file must be a regular file"
+[[ "$(stat -c '%u:%a' "$KEY_TARGET")" == '0:600' ]] ||
+  die "key file must be root-owned with mode 0600"
+
+systemctl daemon-reload
+echo "Prepared existing Tactician tunnel profile for the dedicated system service."
+echo "Place the runtime key (raw value only) in $KEY_TARGET with sudoedit, then enable the unit."

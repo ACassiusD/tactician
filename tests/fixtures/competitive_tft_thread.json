@@ -1,0 +1,109 @@
+[
+  {
+    "kind": "Listing",
+    "data": {
+      "children": [
+        {
+          "kind": "t3",
+          "data": {
+            "id": "abc123",
+            "subreddit": "CompetitiveTFT",
+            "title": "Patch 18.2b Yunara reroll discussion",
+            "selftext": "How should the Yunara reroll line be played?",
+            "author": "thread_author",
+            "created_utc": 1790000000,
+            "permalink": "/r/CompetitiveTFT/comments/abc123/yunara_reroll/",
+            "score": 87,
+            "edited": false,
+            "link_flair_text": "Discussion"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "kind": "Listing",
+    "data": {
+      "children": [
+        {
+          "kind": "t1",
+          "data": {
+            "id": "c1",
+            "parent_id": "t3_abc123",
+            "author": "first_commenter",
+            "body": "The Yunara reroll composition needs a broader set of upgraded units.",
+            "created_utc": 1790000100,
+            "permalink": "/r/CompetitiveTFT/comments/abc123/yunara_reroll/c1/",
+            "score": 31,
+            "depth": 0,
+            "edited": false,
+            "replies": {
+              "kind": "Listing",
+              "data": {
+                "children": [
+                  {
+                    "kind": "t1",
+                    "data": {
+                      "id": "c2",
+                      "parent_id": "t1_c1",
+                      "author": "[deleted]",
+                      "body": "[deleted]",
+                      "created_utc": 1790000200,
+                      "permalink": "/r/CompetitiveTFT/comments/abc123/yunara_reroll/c2/",
+                      "score": 4,
+                      "depth": 1,
+                      "edited": false,
+                      "replies": {
+                        "kind": "Listing",
+                        "data": {
+                          "children": [
+                            {
+                              "kind": "t1",
+                              "data": {
+                                "id": "c3",
+                                "parent_id": "t1_c2",
+                                "author": "third_commenter",
+                                "body": "It is not a typical 2-cost reroll because several units need to reach 3-star.",
+                                "created_utc": 1790000300,
+                                "permalink": "/r/CompetitiveTFT/comments/abc123/yunara_reroll/c3/",
+                                "score": 18,
+                                "depth": 2,
+                                "edited": true,
+                                "replies": {
+                                  "kind": "Listing",
+                                  "data": {
+                                    "children": [
+                                      {
+                                        "kind": "t1",
+                                        "data": {
+                                          "id": "c4",
+                                          "parent_id": "t1_c3",
+                                          "author": "fourth_commenter",
+                                          "body": "That wider upgrade requirement is why the tempo differs from ordinary reroll lines.",
+                                          "created_utc": 1790000400,
+                                          "permalink": "/r/CompetitiveTFT/comments/abc123/yunara_reroll/c4/",
+                                          "score": 9,
+                                          "depth": 3,
+                                          "edited": false,
+                                          "replies": ""
+                                        }
+                                      }
+                                    ]
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+]

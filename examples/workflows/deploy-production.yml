@@ -1,0 +1,64 @@
+name: Deploy production
+
+on:
+  workflow_run:
+    workflows:
+      - Tests
+    types:
+      - completed
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on:
+      - self-hosted
+      - Linux
+      - X64
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out the exact tested main commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          clean: true
+
+      - name: Deploy reviewed main SHA
+        id: deploy
+        shell: bash
+        env:
+          DEPLOY_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: sudo -- /usr/local/sbin/tactician-deploy "$DEPLOY_SHA"
+
+      - name: Publish deployment summary
+        if: always()
+        shell: bash
+        env:
+          DEPLOY_SHA: ${{ github.event.workflow_run.head_sha }}
+          DEPLOY_RESULT: ${{ steps.deploy.outcome }}
+          CI_RUN_URL: ${{ github.event.workflow_run.html_url }}
+        run: |
+          {
+            echo "## Tactician production deployment"
+            echo
+            echo "- Commit: \`$DEPLOY_SHA\`"
+            echo "- Result: **$DEPLOY_RESULT**"
+            echo "- Triggering CI: $CI_RUN_URL"
+            echo "- Services: \`tactician-api\`, \`tactician-mcp\`"
+            echo "- Bindings checked: \`127.0.0.1:8000\`, \`127.0.0.1:8001\`"
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,41 @@
+{
+  "document": {
+    "source_key": "reddit:thread:yunara-example",
+    "source_type": "reddit_thread",
+    "source_name": "Reddit fixture",
+    "title": "How does the Yunara reroll composition work?",
+    "body": "A discussion of the Yunara reroll composition and its required upgrades.",
+    "url": "https://www.reddit.com/r/CompetitiveTFT/comments/yunara-example/",
+    "region": "NA",
+    "patch": "18.2b",
+    "published_at": "2026-09-20T12:00:00+00:00"
+  },
+  "units": [
+    {
+      "external_id": "thread:root",
+      "unit_type": "thread",
+      "sequence": 0,
+      "author": "fixture_op",
+      "text": "What is the correct way to play the Yunara reroll composition?",
+      "direct_url": "https://www.reddit.com/r/CompetitiveTFT/comments/yunara-example/"
+    },
+    {
+      "external_id": "comment:parent",
+      "parent_external_id": "thread:root",
+      "unit_type": "comment",
+      "sequence": 1,
+      "author": "fixture_parent",
+      "text": "The Yunara reroll composition stays low level to upgrade Yunara and its supporting units.",
+      "direct_url": "https://www.reddit.com/r/CompetitiveTFT/comments/yunara-example/comment-parent/"
+    },
+    {
+      "external_id": "comment:reply",
+      "parent_external_id": "comment:parent",
+      "unit_type": "comment",
+      "sequence": 2,
+      "author": "fixture_reply",
+      "text": "It is not a typical 2-cost reroll because the comp needs several 3-star units.",
+      "direct_url": "https://www.reddit.com/r/CompetitiveTFT/comments/yunara-example/comment-reply/"
+    }
+  ]
+}

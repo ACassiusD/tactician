@@ -1,0 +1,50 @@
+{
+  "creators": [
+    {
+      "channel_id": "UCAyaMI2Plylzzt-zZs38uVQ",
+      "channel_name": "HappyKevin365",
+      "seed_video_id": "2NnbpOh10Aw",
+      "backfill": [
+        {"id": "2NnbpOh10Aw", "title": "Why You Suck at itemization and Comp Selection | Set 18 Data Explorer Masterclass I", "set": "18", "published_date": "2026-09-04"},
+        {"id": "4Na9RtNoC1Y", "title": "Why you suck at playing strongest board | TFT Opener Fundamentals Masterclass | 18.2", "patch": "18.2", "published_date": "2026-09-11"},
+        {"id": "SPI37-BK7LE", "title": "How to win games you shouldn't win | Maximize Tempo and Econ", "published_date": "2026-09-15"},
+        {"id": "bvl3yLWAKA0", "title": "How to Find TRUE Best in Slot EVERYTIME | TFT ADVANCED Explorer Masterclass", "published_date": "2026-09-24"}
+      ]
+    },
+    {
+      "channel_id": "UCgNDNmJ1sFl3pcahkC4imPA",
+      "channel_name": "BrosephTFT",
+      "seed_video_id": "Yez0weG0vr4",
+      "backfill": [
+        {"id": "Yez0weG0vr4", "title": "TFT Coaching Session"}
+      ]
+    },
+    {
+      "channel_id": "UCKmvup_u6I6rKYriOSQFMQw",
+      "channel_name": "Water Park Tactics",
+      "seed_video_id": "QltTaxd63fw",
+      "backfill": [
+        {"id": "QltTaxd63fw", "title": "The BEST Way to Learn a Set | TFT Coach Explains", "verified_evergreen": true},
+        {"id": "uGKtf06iW9U", "title": "Pro Player Breaks Down FULL Game Set 16 Regionals", "set": "16"}
+      ]
+    },
+    {
+      "channel_id": "UCav-U50WviNUEG99TqBLi6w",
+      "channel_name": "Learning TFT",
+      "seed_video_id": "UZbEMv3_SRM",
+      "backfill": [
+        {"id": "UZbEMv3_SRM", "title": "Aesah Playing for First 16.3b", "patch": "16.3b", "set": "16"},
+        {"id": "BBWJK1scC7M", "title": "Aesah Stage Four Decisions", "set": "16"},
+        {"id": "otrzPxxnmxw", "title": "Aesah Positioning", "set": "16"}
+      ]
+    },
+    {
+      "channel_id": "UCVazGVxQ-VbtjqMXy7RII9Q",
+      "channel_name": "Upsetmax",
+      "seed_video_id": "-mn8z65_oe0",
+      "backfill": [
+        {"id": "-mn8z65_oe0", "title": "Top Meta Comps to Climb and Unit Tierlist | 17.6 Guide | TFT", "patch": "17.6", "set": "17"}
+      ]
+    }
+  ]
+}

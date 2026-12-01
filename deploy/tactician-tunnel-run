@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# systemd provides a protected credential file. The CLI's documented file:
+# reference overrides only the existing profile's API-key field; the key's
+# value never enters this script's environment, argv, or logs.
+set -Eeuo pipefail
+
+if [[ -z "${CREDENTIALS_DIRECTORY:-}" ||
+      ! -r "$CREDENTIALS_DIRECTORY/control_plane_api_key" ]]; then
+  echo "Missing tunnel runtime credential" >&2
+  exit 1
+fi
+
+key_file="$CREDENTIALS_DIRECTORY/control_plane_api_key"
+key_size="$(stat -c '%s' "$key_file")"
+if (( key_size == 0 || key_size > 4096 )); then
+  echo "Tunnel runtime credential is empty or unexpectedly large" >&2
+  exit 1
+fi
+
+for client in /usr/local/bin/tunnel-client /usr/bin/tunnel-client; do
+  if [[ -x "$client" ]]; then
+    exec "$client" run --profile tactician --control-plane.api-key="file:$key_file"
+  fi
+done
+echo "tunnel-client binary is missing" >&2
+exit 1

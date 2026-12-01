@@ -1,0 +1,32 @@
+[Unit]
+Description=Tactician OpenAI Secure MCP Tunnel
+Wants=network-online.target docker.service
+After=network-online.target docker.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=tactician-tunnel
+Group=tactician-tunnel
+Environment=HOME=/var/lib/tactician-tunnel
+Environment=XDG_CONFIG_HOME=/var/lib/tactician-tunnel/.config
+LoadCredential=control_plane_api_key:/etc/tactician/tunnel-client.key
+WorkingDirectory=/var/lib/tactician-tunnel
+ExecStart=/usr/local/libexec/tactician-tunnel-run
+Restart=always
+RestartSec=10
+StateDirectory=tactician-tunnel
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+[Install]
+WantedBy=multi-user.target

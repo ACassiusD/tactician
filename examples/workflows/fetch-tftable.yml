@@ -1,0 +1,43 @@
+name: Fetch TFTable statistical evidence
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Twice daily, offset from the other collectors.
+    - cron: "47 4,16 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tactician-tftable-ingestion
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    # TFTable's terms require permission for automated extraction.
+    # Leave disabled until the source grants permission; never infer consent.
+    if: vars.TFTABLE_PERMISSION_GRANTED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Validate production database secret
+        env:
+          TACTICIAN_DATABASE_URL: ${{ secrets.TACTICIAN_DATABASE_URL }}
+        run: |
+          if [ -z "$TACTICIAN_DATABASE_URL" ]; then
+            echo "::error::TACTICIAN_DATABASE_URL is not configured"
+            exit 1
+          fi
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Ingest TFTable public surfaces into Postgres
+        env:
+          TACTICIAN_DATABASE_URL: ${{ secrets.TACTICIAN_DATABASE_URL }}
+          TFTABLE_PERMISSION_GRANTED: ${{ vars.TFTABLE_PERMISSION_GRANTED }}
+        run: python scripts/fetch_tftable.py --require-postgres

@@ -1,0 +1,58 @@
+#!/bin/sh
+set -eu
+
+# Install root-owned. A restricted SSH key invokes --ssh; data arrives on stdin.
+if [ "${1:-}" = "--ssh" ]; then
+    set -f
+    set -- ${SSH_ORIGINAL_COMMAND:-}
+fi
+[ "$#" -eq 2 ] && [ "$1" = "tactician-ingest-tft-academy" ] || {
+    echo "invalid ingest command" >&2
+    exit 2
+}
+digest=$2
+case "$digest" in
+    *[!0-9a-f]*|'') echo "invalid snapshot identifier" >&2; exit 2 ;;
+esac
+[ "${#digest}" -eq 64 ] || { echo "invalid snapshot identifier" >&2; exit 2; }
+
+incoming=${TACTICIAN_INGEST_DIR:-/var/lib/tactician-ingest}
+mkdir -p "$incoming"
+chmod 0700 "$incoming"
+tmp=$(mktemp "$incoming/.incoming.XXXXXX")
+trap 'rm -f "$tmp"' EXIT HUP INT TERM
+cat >"$tmp"
+actual=$(sha256sum "$tmp" | cut -d' ' -f1)
+[ "$actual" = "$digest" ] || { echo "snapshot checksum mismatch" >&2; exit 1; }
+chmod 0600 "$tmp"
+snapshot="$incoming/$digest.db"
+mv "$tmp" "$snapshot"
+
+containers=$(docker ps --quiet \
+    --filter status=running \
+    --filter label=com.docker.compose.project=tft-meta-research \
+    --filter label=com.docker.compose.service=tactician-api)
+container_count=$(printf '%s\n' "$containers" | awk 'NF { count++ } END { print count+0 }')
+[ "$container_count" -eq 1 ] || {
+    echo "expected exactly one running production API container" >&2
+    exit 1
+}
+container=$(printf '%s\n' "$containers" | awk 'NF { print; exit }')
+container_snapshot="/tmp/tft-academy-$digest.db"
+cleanup_container() {
+    docker exec "$container" rm -f "$container_snapshot" >/dev/null 2>&1 || true
+}
+trap 'cleanup_container; rm -f "$tmp"' EXIT HUP INT TERM
+
+if docker exec -i "$container" sh -c 'cat > "$1"' sh "$container_snapshot" <"$snapshot" &&
+    docker exec "$container" \
+        python /app/scripts/ingest_tft_academy.py "$container_snapshot"
+then
+    cleanup_container
+    rm -f "$snapshot"
+    trap - EXIT HUP INT TERM
+    echo "ingest completed"
+else
+    echo "ingest failed; retry is safe" >&2
+    exit 1
+fi

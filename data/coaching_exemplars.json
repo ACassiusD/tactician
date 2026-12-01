@@ -1,0 +1,2112 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "exemplars": [
+    {
+      "decision_family": "economy",
+      "temporal_class": "durable_reasoning",
+      "stage": "early_game",
+      "set_number": "18",
+      "start_seconds": 30,
+      "end_seconds": 40,
+      "retrieval_tags": [
+        "pairs",
+        "bench",
+        "tempo"
+      ],
+      "exemplar_key": "demo-exemplar-001",
+      "document_source_key": "youtube_guide:demo0000007",
+      "creator": "Demo Coach D",
+      "source_span_text": "[0:30] Synthetic example 1: compare economy choices using pairs bench tempo. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 1",
+      "rationale": "Synthetic economy explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "strongest_board",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": "early_game",
+      "set_number": "18",
+      "start_seconds": 30,
+      "end_seconds": 40,
+      "retrieval_tags": [
+        "tempo",
+        "upgrades",
+        "board_strength"
+      ],
+      "exemplar_key": "demo-exemplar-002",
+      "document_source_key": "youtube_guide:demo0000006",
+      "creator": "Demo Coach B",
+      "source_span_text": "[0:30] Synthetic example 2: compare strongest board choices using tempo upgrades board_strength. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 2",
+      "rationale": "Synthetic strongest board explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "item_slam",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": "late_game",
+      "set_number": "18",
+      "start_seconds": 30,
+      "end_seconds": 40,
+      "retrieval_tags": [
+        "flex",
+        "items",
+        "board_strength"
+      ],
+      "patch": "18.2",
+      "exemplar_key": "demo-exemplar-003",
+      "document_source_key": "youtube_guide:demo0000003",
+      "creator": "Demo Coach D",
+      "source_span_text": "[0:30] Synthetic example 3: compare item slam choices using flex items board_strength. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 3",
+      "rationale": "Synthetic item slam explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1",
+      "disagreement_group": "slam-versus-preserve-components"
+    },
+    {
+      "decision_family": "item_slam",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": "early_game",
+      "set_number": "18",
+      "start_seconds": 30,
+      "end_seconds": 40,
+      "retrieval_tags": [
+        "scouting",
+        "items",
+        "marginal_board_value"
+      ],
+      "patch": "18.2b",
+      "exemplar_key": "demo-exemplar-004",
+      "document_source_key": "youtube_vod:demo0000013",
+      "creator": "Demo Coach F",
+      "source_span_text": "[0:30] Synthetic example 4: compare item slam choices using scouting items marginal_board_value. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 4",
+      "rationale": "Synthetic item slam explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1",
+      "disagreement_group": "slam-versus-preserve-components"
+    },
+    {
+      "decision_family": "strongest_board",
+      "temporal_class": "durable_reasoning",
+      "stage": "early_game",
+      "set_number": "18",
+      "start_seconds": 60,
+      "end_seconds": 70,
+      "retrieval_tags": [
+        "lobby_strength",
+        "items"
+      ],
+      "exemplar_key": "demo-exemplar-005",
+      "document_source_key": "youtube_guide:demo0000003",
+      "creator": "Demo Coach D",
+      "source_span_text": "[1:00] Synthetic example 5: compare strongest board choices using lobby_strength items. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 5",
+      "rationale": "Synthetic strongest board explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "itemization",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": "early_game",
+      "set_number": "18",
+      "start_seconds": 90,
+      "end_seconds": 100,
+      "retrieval_tags": [
+        "AP",
+        "components"
+      ],
+      "patch": "18.2",
+      "exemplar_key": "demo-exemplar-006",
+      "document_source_key": "youtube_guide:demo0000003",
+      "creator": "Demo Coach D",
+      "source_span_text": "[1:30] Synthetic example 6: compare itemization choices using AP components. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 6",
+      "rationale": "Synthetic itemization explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "economy",
+      "temporal_class": "durable_reasoning",
+      "stage": "early_game",
+      "set_number": "18",
+      "start_seconds": 120,
+      "end_seconds": 130,
+      "retrieval_tags": [
+        "pairs",
+        "interest",
+        "tempo"
+      ],
+      "exemplar_key": "demo-exemplar-007",
+      "document_source_key": "youtube_guide:demo0000003",
+      "creator": "Demo Coach D",
+      "source_span_text": "[2:00] Synthetic example 7: compare economy choices using pairs interest tempo. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 7",
+      "rationale": "Synthetic economy explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "late_game_cap",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": "late_game",
+      "set_number": "18",
+      "start_seconds": 150,
+      "end_seconds": 160,
+      "retrieval_tags": [
+        "level_10",
+        "cap",
+        "tempo"
+      ],
+      "patch": "18.2",
+      "exemplar_key": "demo-exemplar-008",
+      "document_source_key": "youtube_guide:demo0000003",
+      "creator": "Demo Coach D",
+      "source_span_text": "[2:30] Synthetic example 8: compare late game cap choices using level_10 cap tempo. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 8",
+      "rationale": "Synthetic late game cap explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "economy",
+      "temporal_class": "durable_reasoning",
+      "stage": "early_game",
+      "set_number": "18",
+      "start_seconds": 180,
+      "end_seconds": 190,
+      "retrieval_tags": [
+        "interest",
+        "loss_streak"
+      ],
+      "exemplar_key": "demo-exemplar-009",
+      "document_source_key": "youtube_guide:demo0000003",
+      "creator": "Demo Coach D",
+      "source_span_text": "[3:00] Synthetic example 9: compare economy choices using interest loss_streak. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 9",
+      "rationale": "Synthetic economy explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1",
+      "disagreement_group": "tempo-spend-versus-economy"
+    },
+    {
+      "decision_family": "augment_choice",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": "early_game",
+      "set_number": "18",
+      "start_seconds": 60,
+      "end_seconds": 70,
+      "retrieval_tags": [
+        "artifact",
+        "delayed_value"
+      ],
+      "exemplar_key": "demo-exemplar-010",
+      "document_source_key": "youtube_guide:demo0000007",
+      "creator": "Demo Coach D",
+      "source_span_text": "[1:00] Synthetic example 10: compare augment choice choices using artifact delayed_value. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 10",
+      "rationale": "Synthetic augment choice explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "itemization",
+      "temporal_class": "durable_reasoning",
+      "stage": "early_game",
+      "set_number": "18",
+      "start_seconds": 90,
+      "end_seconds": 100,
+      "retrieval_tags": [
+        "carousel",
+        "components"
+      ],
+      "exemplar_key": "demo-exemplar-011",
+      "document_source_key": "youtube_guide:demo0000007",
+      "creator": "Demo Coach D",
+      "source_span_text": "[1:30] Synthetic example 11: compare itemization choices using carousel components. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 11",
+      "rationale": "Synthetic itemization explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "itemization",
+      "temporal_class": "durable_reasoning",
+      "stage": null,
+      "set_number": "18",
+      "start_seconds": 30,
+      "end_seconds": 40,
+      "retrieval_tags": [
+        "data",
+        "sample_size",
+        "delta"
+      ],
+      "exemplar_key": "demo-exemplar-012",
+      "document_source_key": "youtube_guide:demo0000002",
+      "creator": "Demo Coach D",
+      "source_span_text": "[0:30] Synthetic example 12: compare itemization choices using data sample_size delta. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 12",
+      "rationale": "Synthetic itemization explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "augment_choice",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": null,
+      "set_number": "18",
+      "start_seconds": 60,
+      "end_seconds": 70,
+      "retrieval_tags": [
+        "artifact",
+        "data",
+        "time_pressure"
+      ],
+      "exemplar_key": "demo-exemplar-013",
+      "document_source_key": "youtube_guide:demo0000002",
+      "creator": "Demo Coach D",
+      "source_span_text": "[1:00] Synthetic example 13: compare augment choice choices using artifact data time_pressure. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 13",
+      "rationale": "Synthetic augment choice explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "itemization",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": null,
+      "set_number": "18",
+      "start_seconds": 30,
+      "end_seconds": 40,
+      "retrieval_tags": [
+        "freshness",
+        "data"
+      ],
+      "exemplar_key": "demo-exemplar-014",
+      "document_source_key": "youtube_guide:demo0000010",
+      "creator": "Demo Coach D",
+      "source_span_text": "[0:30] Synthetic example 14: compare itemization choices using freshness data. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 14",
+      "rationale": "Synthetic itemization explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "hp_management",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": "early_game",
+      "set_number": "18",
+      "start_seconds": 30,
+      "end_seconds": 40,
+      "retrieval_tags": [
+        "HP",
+        "tempo",
+        "streak"
+      ],
+      "exemplar_key": "demo-exemplar-015",
+      "document_source_key": "youtube_guide:demo0000009",
+      "creator": "Demo Coach B",
+      "source_span_text": "[0:30] Synthetic example 15: compare hp management choices using HP tempo streak. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 15",
+      "rationale": "Synthetic hp management explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1",
+      "disagreement_group": "slam-versus-preserve-components"
+    },
+    {
+      "decision_family": "rolldown",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": "mid_game",
+      "set_number": "18",
+      "start_seconds": 60,
+      "end_seconds": 70,
+      "retrieval_tags": [
+        "charm",
+        "roll_to_zero"
+      ],
+      "exemplar_key": "demo-exemplar-016",
+      "document_source_key": "youtube_guide:demo0000006",
+      "creator": "Demo Coach B",
+      "source_span_text": "[1:00] Synthetic example 16: compare rolldown choices using charm roll_to_zero. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 16",
+      "rationale": "Synthetic rolldown explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "leveling",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": "late_game",
+      "set_number": "18",
+      "start_seconds": 90,
+      "end_seconds": 100,
+      "retrieval_tags": [
+        "level_8",
+        "level_9",
+        "meta"
+      ],
+      "exemplar_key": "demo-exemplar-017",
+      "document_source_key": "youtube_guide:demo0000006",
+      "creator": "Demo Coach B",
+      "source_span_text": "[1:30] Synthetic example 17: compare leveling choices using level_8 level_9 meta. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 17",
+      "rationale": "Synthetic leveling explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "rolldown",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": "mid_game",
+      "set_number": "18",
+      "start_seconds": 120,
+      "end_seconds": 130,
+      "retrieval_tags": [
+        "upgrades",
+        "tempo"
+      ],
+      "exemplar_key": "demo-exemplar-018",
+      "document_source_key": "youtube_guide:demo0000006",
+      "creator": "Demo Coach B",
+      "source_span_text": "[2:00] Synthetic example 18: compare rolldown choices using upgrades tempo. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 18",
+      "rationale": "Synthetic rolldown explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "positioning",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": "mid_game",
+      "set_number": "18",
+      "start_seconds": 150,
+      "end_seconds": 160,
+      "retrieval_tags": [
+        "pathing",
+        "carry_access",
+        "frontline"
+      ],
+      "exemplar_key": "demo-exemplar-019",
+      "document_source_key": "youtube_guide:demo0000006",
+      "creator": "Demo Coach B",
+      "source_span_text": "[2:30] Synthetic example 19: compare positioning choices using pathing carry_access frontline. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 19",
+      "rationale": "Synthetic positioning explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "strongest_board",
+      "temporal_class": "durable_reasoning",
+      "stage": "early_game",
+      "set_number": "18",
+      "start_seconds": 180,
+      "end_seconds": 190,
+      "retrieval_tags": [
+        "bench",
+        "pairs",
+        "upgrade_path"
+      ],
+      "exemplar_key": "demo-exemplar-020",
+      "document_source_key": "youtube_guide:demo0000006",
+      "creator": "Demo Coach B",
+      "source_span_text": "[3:00] Synthetic example 20: compare strongest board choices using bench pairs upgrade_path. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 20",
+      "rationale": "Synthetic strongest board explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "economy",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": "early_game",
+      "set_number": "18",
+      "start_seconds": 210,
+      "end_seconds": 220,
+      "retrieval_tags": [
+        "bench",
+        "level_5",
+        "upgrades"
+      ],
+      "exemplar_key": "demo-exemplar-021",
+      "document_source_key": "youtube_guide:demo0000006",
+      "creator": "Demo Coach B",
+      "source_span_text": "[3:30] Synthetic example 21: compare economy choices using bench level_5 upgrades. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 21",
+      "rationale": "Synthetic economy explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "pivot_transition",
+      "temporal_class": "durable_reasoning",
+      "stage": "early_game",
+      "set_number": "18",
+      "start_seconds": 60,
+      "end_seconds": 70,
+      "retrieval_tags": [
+        "temporary_unit",
+        "replacement"
+      ],
+      "exemplar_key": "demo-exemplar-022",
+      "document_source_key": "youtube_guide:demo0000009",
+      "creator": "Demo Coach B",
+      "source_span_text": "[1:00] Synthetic example 22: compare pivot transition choices using temporary_unit replacement. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 22",
+      "rationale": "Synthetic pivot transition explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1",
+      "disagreement_group": "transition-now-versus-preserve-board"
+    },
+    {
+      "decision_family": "itemization",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": "early_game",
+      "set_number": "18",
+      "start_seconds": 90,
+      "end_seconds": 100,
+      "retrieval_tags": [
+        "components",
+        "AP",
+        "opportunity_cost"
+      ],
+      "exemplar_key": "demo-exemplar-023",
+      "document_source_key": "youtube_guide:demo0000009",
+      "creator": "Demo Coach B",
+      "source_span_text": "[1:30] Synthetic example 23: compare itemization choices using components AP opportunity_cost. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 23",
+      "rationale": "Synthetic itemization explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1",
+      "disagreement_group": "slam-versus-preserve-components"
+    },
+    {
+      "decision_family": "itemization",
+      "temporal_class": "durable_reasoning",
+      "stage": "early_game",
+      "set_number": "18",
+      "start_seconds": 120,
+      "end_seconds": 130,
+      "retrieval_tags": [
+        "components",
+        "timing",
+        "tradeoff"
+      ],
+      "exemplar_key": "demo-exemplar-024",
+      "document_source_key": "youtube_guide:demo0000009",
+      "creator": "Demo Coach B",
+      "source_span_text": "[2:00] Synthetic example 24: compare itemization choices using components timing tradeoff. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 24",
+      "rationale": "Synthetic itemization explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1",
+      "disagreement_group": "slam-versus-preserve-components"
+    },
+    {
+      "decision_family": "strongest_board",
+      "temporal_class": "durable_reasoning",
+      "stage": "early_game",
+      "set_number": "18",
+      "start_seconds": 150,
+      "end_seconds": 160,
+      "retrieval_tags": [
+        "tradeoff",
+        "components"
+      ],
+      "exemplar_key": "demo-exemplar-025",
+      "document_source_key": "youtube_guide:demo0000009",
+      "creator": "Demo Coach B",
+      "source_span_text": "[2:30] Synthetic example 25: compare strongest board choices using tradeoff components. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 25",
+      "rationale": "Synthetic strongest board explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "itemization",
+      "temporal_class": "durable_reasoning",
+      "stage": "early_game",
+      "set_number": "18",
+      "start_seconds": 180,
+      "end_seconds": 190,
+      "retrieval_tags": [
+        "components",
+        "delay"
+      ],
+      "exemplar_key": "demo-exemplar-026",
+      "document_source_key": "youtube_guide:demo0000009",
+      "creator": "Demo Coach B",
+      "source_span_text": "[3:00] Synthetic example 26: compare itemization choices using components delay. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 26",
+      "rationale": "Synthetic itemization explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1",
+      "disagreement_group": "slam-versus-preserve-components"
+    },
+    {
+      "decision_family": "leveling",
+      "temporal_class": "durable_reasoning",
+      "stage": "early_game",
+      "set_number": "18",
+      "start_seconds": 210,
+      "end_seconds": 220,
+      "retrieval_tags": [
+        "marginal_board_value",
+        "interest"
+      ],
+      "exemplar_key": "demo-exemplar-027",
+      "document_source_key": "youtube_guide:demo0000009",
+      "creator": "Demo Coach B",
+      "source_span_text": "[3:30] Synthetic example 27: compare leveling choices using marginal_board_value interest. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 27",
+      "rationale": "Synthetic leveling explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "economy",
+      "temporal_class": "durable_reasoning",
+      "stage": "early_game",
+      "set_number": "18",
+      "start_seconds": 240,
+      "end_seconds": 250,
+      "retrieval_tags": [
+        "pairs",
+        "interest",
+        "leveling"
+      ],
+      "exemplar_key": "demo-exemplar-028",
+      "document_source_key": "youtube_guide:demo0000009",
+      "creator": "Demo Coach B",
+      "source_span_text": "[4:00] Synthetic example 28: compare economy choices using pairs interest leveling. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 28",
+      "rationale": "Synthetic economy explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "augment_choice",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": "mid_game",
+      "set_number": "18",
+      "start_seconds": 270,
+      "end_seconds": 280,
+      "retrieval_tags": [
+        "behind",
+        "combat_power",
+        "econ"
+      ],
+      "exemplar_key": "demo-exemplar-029",
+      "document_source_key": "youtube_guide:demo0000009",
+      "creator": "Demo Coach B",
+      "source_span_text": "[4:30] Synthetic example 29: compare augment choice choices using behind combat_power econ. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 29",
+      "rationale": "Synthetic augment choice explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "late_game_cap",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": "late_game",
+      "set_number": "18",
+      "start_seconds": 30,
+      "end_seconds": 40,
+      "retrieval_tags": [
+        "level_9",
+        "cashout",
+        "combat_power"
+      ],
+      "patch": "18.2b",
+      "exemplar_key": "demo-exemplar-030",
+      "document_source_key": "youtube_vod:demo0000014",
+      "creator": "Demo Coach F",
+      "source_span_text": "[0:30] Synthetic example 30: compare late game cap choices using level_9 cashout combat_power. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 30",
+      "rationale": "Synthetic late game cap explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "pivot_transition",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": "late_game",
+      "set_number": "18",
+      "start_seconds": 60,
+      "end_seconds": 70,
+      "retrieval_tags": [
+        "miss",
+        "pivot",
+        "conditional"
+      ],
+      "patch": "18.2b",
+      "exemplar_key": "demo-exemplar-031",
+      "document_source_key": "youtube_vod:demo0000014",
+      "creator": "Demo Coach F",
+      "source_span_text": "[1:00] Synthetic example 31: compare pivot transition choices using miss pivot conditional. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 31",
+      "rationale": "Synthetic pivot transition explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "positioning",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": "late_game",
+      "set_number": "18",
+      "start_seconds": 90,
+      "end_seconds": 100,
+      "retrieval_tags": [
+        "KhaZix",
+        "carry_safety",
+        "next_opponent"
+      ],
+      "patch": "18.2b",
+      "exemplar_key": "demo-exemplar-032",
+      "document_source_key": "youtube_vod:demo0000014",
+      "creator": "Demo Coach F",
+      "source_span_text": "[1:30] Synthetic example 32: compare positioning choices using KhaZix carry_safety next_opponent. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 32",
+      "rationale": "Synthetic positioning explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "late_game_cap",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": "late_game",
+      "set_number": "18",
+      "start_seconds": 120,
+      "end_seconds": 130,
+      "retrieval_tags": [
+        "opponent_cap",
+        "backline",
+        "placement"
+      ],
+      "patch": "18.2b",
+      "exemplar_key": "demo-exemplar-033",
+      "document_source_key": "youtube_vod:demo0000014",
+      "creator": "Demo Coach F",
+      "source_span_text": "[2:00] Synthetic example 33: compare late game cap choices using opponent_cap backline placement. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 33",
+      "rationale": "Synthetic late game cap explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "scouting_contest",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": "early_game",
+      "set_number": "18",
+      "start_seconds": 150,
+      "end_seconds": 160,
+      "retrieval_tags": [
+        "scouting",
+        "matchup",
+        "slam"
+      ],
+      "patch": "18.2b",
+      "exemplar_key": "demo-exemplar-034",
+      "document_source_key": "youtube_vod:demo0000014",
+      "creator": "Demo Coach F",
+      "source_span_text": "[2:30] Synthetic example 34: compare scouting contest choices using scouting matchup slam. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 34",
+      "rationale": "Synthetic scouting contest explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1",
+      "disagreement_group": "slam-versus-preserve-components"
+    },
+    {
+      "decision_family": "scouting_contest",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": "mid_game",
+      "set_number": "18",
+      "start_seconds": 180,
+      "end_seconds": 190,
+      "retrieval_tags": [
+        "contested",
+        "relative_economy"
+      ],
+      "patch": "18.2b",
+      "exemplar_key": "demo-exemplar-035",
+      "document_source_key": "youtube_vod:demo0000014",
+      "creator": "Demo Coach F",
+      "source_span_text": "[3:00] Synthetic example 35: compare scouting contest choices using contested relative_economy. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 35",
+      "rationale": "Synthetic scouting contest explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "pivot_transition",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": "late_game",
+      "set_number": "18",
+      "start_seconds": 210,
+      "end_seconds": 220,
+      "retrieval_tags": [
+        "level_8",
+        "transition",
+        "mana_item"
+      ],
+      "patch": "18.2b",
+      "exemplar_key": "demo-exemplar-036",
+      "document_source_key": "youtube_vod:demo0000014",
+      "creator": "Demo Coach F",
+      "source_span_text": "[3:30] Synthetic example 36: compare pivot transition choices using level_8 transition mana_item. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 36",
+      "rationale": "Synthetic pivot transition explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "itemization",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": "early_game",
+      "set_number": "18",
+      "start_seconds": 240,
+      "end_seconds": 250,
+      "retrieval_tags": [
+        "matchup",
+        "slam",
+        "marginal_board_value"
+      ],
+      "patch": "18.2b",
+      "exemplar_key": "demo-exemplar-037",
+      "document_source_key": "youtube_vod:demo0000014",
+      "creator": "Demo Coach F",
+      "source_span_text": "[4:00] Synthetic example 37: compare itemization choices using matchup slam marginal_board_value. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 37",
+      "rationale": "Synthetic itemization explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1",
+      "disagreement_group": "slam-versus-preserve-components"
+    },
+    {
+      "decision_family": "learning_method",
+      "temporal_class": "durable_reasoning",
+      "stage": "general",
+      "start_seconds": 30,
+      "end_seconds": 40,
+      "retrieval_tags": [
+        "set_learning",
+        "practice"
+      ],
+      "exemplar_key": "demo-exemplar-038",
+      "document_source_key": "youtube_guide:demo0000005",
+      "creator": "Demo Coach G",
+      "source_span_text": "[0:30] Synthetic example 38: compare learning method choices using set_learning practice. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 38",
+      "rationale": "Synthetic learning method explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "strongest_board",
+      "temporal_class": "durable_reasoning",
+      "stage": "general",
+      "start_seconds": 60,
+      "end_seconds": 70,
+      "retrieval_tags": [
+        "cores",
+        "flex",
+        "items"
+      ],
+      "exemplar_key": "demo-exemplar-039",
+      "document_source_key": "youtube_guide:demo0000005",
+      "creator": "Demo Coach G",
+      "source_span_text": "[1:00] Synthetic example 39: compare strongest board choices using cores flex items. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 39",
+      "rationale": "Synthetic strongest board explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "strongest_board",
+      "temporal_class": "durable_reasoning",
+      "stage": "general",
+      "start_seconds": 90,
+      "end_seconds": 100,
+      "retrieval_tags": [
+        "board_strength",
+        "cores",
+        "items"
+      ],
+      "exemplar_key": "demo-exemplar-040",
+      "document_source_key": "youtube_guide:demo0000005",
+      "creator": "Demo Coach G",
+      "source_span_text": "[1:30] Synthetic example 40: compare strongest board choices using board_strength cores items. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 40",
+      "rationale": "Synthetic strongest board explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "late_game_cap",
+      "temporal_class": "durable_reasoning",
+      "stage": "late_game",
+      "start_seconds": 120,
+      "end_seconds": 130,
+      "retrieval_tags": [
+        "cap",
+        "board_cost",
+        "cores"
+      ],
+      "exemplar_key": "demo-exemplar-041",
+      "document_source_key": "youtube_guide:demo0000005",
+      "creator": "Demo Coach G",
+      "source_span_text": "[2:00] Synthetic example 41: compare late game cap choices using cap board_cost cores. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 41",
+      "rationale": "Synthetic late game cap explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "learning_method",
+      "temporal_class": "durable_reasoning",
+      "stage": "general",
+      "start_seconds": 150,
+      "end_seconds": 160,
+      "retrieval_tags": [
+        "review",
+        "practice",
+        "cores"
+      ],
+      "exemplar_key": "demo-exemplar-042",
+      "document_source_key": "youtube_guide:demo0000005",
+      "creator": "Demo Coach G",
+      "source_span_text": "[2:30] Synthetic example 42: compare learning method choices using review practice cores. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 42",
+      "rationale": "Synthetic learning method explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "pivot_transition",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": "early_game",
+      "set_number": "16",
+      "start_seconds": 30,
+      "end_seconds": 40,
+      "retrieval_tags": [
+        "orb_drop",
+        "direction"
+      ],
+      "exemplar_key": "demo-exemplar-043",
+      "document_source_key": "youtube_guide:demo0000011",
+      "creator": "Demo Coach C",
+      "source_span_text": "[0:30] Synthetic example 43: compare pivot transition choices using orb_drop direction. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 43",
+      "rationale": "Synthetic pivot transition explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "economy",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": "early_game",
+      "set_number": "16",
+      "start_seconds": 60,
+      "end_seconds": 70,
+      "retrieval_tags": [
+        "roll",
+        "econ",
+        "upgrade"
+      ],
+      "exemplar_key": "demo-exemplar-044",
+      "document_source_key": "youtube_guide:demo0000011",
+      "creator": "Demo Coach C",
+      "source_span_text": "[1:00] Synthetic example 44: compare economy choices using roll econ upgrade. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 44",
+      "rationale": "Synthetic economy explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "hp_management",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": "mid_game",
+      "set_number": "16",
+      "start_seconds": 90,
+      "end_seconds": 100,
+      "retrieval_tags": [
+        "hedge_fund",
+        "tempo",
+        "econ"
+      ],
+      "exemplar_key": "demo-exemplar-045",
+      "document_source_key": "youtube_guide:demo0000011",
+      "creator": "Demo Coach C",
+      "source_span_text": "[1:30] Synthetic example 45: compare hp management choices using hedge_fund tempo econ. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 45",
+      "rationale": "Synthetic hp management explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "item_slam",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": "mid_game",
+      "set_number": "16",
+      "start_seconds": 120,
+      "end_seconds": 130,
+      "retrieval_tags": [
+        "slam",
+        "streak",
+        "marginal_value"
+      ],
+      "exemplar_key": "demo-exemplar-046",
+      "document_source_key": "youtube_guide:demo0000011",
+      "creator": "Demo Coach C",
+      "source_span_text": "[2:00] Synthetic example 46: compare item slam choices using slam streak marginal_value. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 46",
+      "rationale": "Synthetic item slam explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "scouting_contest",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": "late_game",
+      "set_number": "16",
+      "start_seconds": 150,
+      "end_seconds": 160,
+      "retrieval_tags": [
+        "scouting",
+        "econ",
+        "lobby_strength"
+      ],
+      "exemplar_key": "demo-exemplar-047",
+      "document_source_key": "youtube_guide:demo0000011",
+      "creator": "Demo Coach C",
+      "source_span_text": "[2:30] Synthetic example 47: compare scouting contest choices using scouting econ lobby_strength. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 47",
+      "rationale": "Synthetic scouting contest explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "itemization",
+      "temporal_class": "durable_reasoning",
+      "stage": "late_game",
+      "start_seconds": 180,
+      "end_seconds": 190,
+      "retrieval_tags": [
+        "order_of_operations",
+        "remover",
+        "items"
+      ],
+      "exemplar_key": "demo-exemplar-048",
+      "document_source_key": "youtube_guide:demo0000011",
+      "creator": "Demo Coach C",
+      "source_span_text": "[3:00] Synthetic example 48: compare itemization choices using order_of_operations remover items. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 48",
+      "rationale": "Synthetic itemization explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "scouting_contest",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": "early_game",
+      "set_number": "16",
+      "start_seconds": 30,
+      "end_seconds": 40,
+      "retrieval_tags": [
+        "contest",
+        "pivot",
+        "scouting"
+      ],
+      "patch": "16.3b",
+      "exemplar_key": "demo-exemplar-049",
+      "document_source_key": "youtube_guide:demo0000008",
+      "creator": "Demo Coach A",
+      "source_span_text": "[0:30] Synthetic example 49: compare scouting contest choices using contest pivot scouting. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 49",
+      "rationale": "Synthetic scouting contest explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "augment_choice",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": "mid_game",
+      "set_number": "16",
+      "start_seconds": 60,
+      "end_seconds": 70,
+      "retrieval_tags": [
+        "augment",
+        "low_hp",
+        "tempo"
+      ],
+      "patch": "16.3b",
+      "exemplar_key": "demo-exemplar-050",
+      "document_source_key": "youtube_guide:demo0000008",
+      "creator": "Demo Coach A",
+      "source_span_text": "[1:00] Synthetic example 50: compare augment choice choices using augment low_hp tempo. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 50",
+      "rationale": "Synthetic augment choice explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "leveling",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": "mid_game",
+      "set_number": "16",
+      "start_seconds": 30,
+      "end_seconds": 40,
+      "retrieval_tags": [
+        "leveling",
+        "econ_threshold",
+        "tempo"
+      ],
+      "exemplar_key": "demo-exemplar-051",
+      "document_source_key": "youtube_guide:demo0000004",
+      "creator": "Demo Coach A",
+      "source_span_text": "[0:30] Synthetic example 51: compare leveling choices using leveling econ_threshold tempo. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 51",
+      "rationale": "Synthetic leveling explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "rolldown",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": "mid_game",
+      "set_number": "16",
+      "start_seconds": 60,
+      "end_seconds": 70,
+      "retrieval_tags": [
+        "rolldown",
+        "bench",
+        "duplicator"
+      ],
+      "exemplar_key": "demo-exemplar-052",
+      "document_source_key": "youtube_guide:demo0000004",
+      "creator": "Demo Coach A",
+      "source_span_text": "[1:00] Synthetic example 52: compare rolldown choices using rolldown bench duplicator. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 52",
+      "rationale": "Synthetic rolldown explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "augment_choice",
+      "temporal_class": "durable_reasoning",
+      "stage": "mid_game",
+      "start_seconds": 90,
+      "end_seconds": 100,
+      "retrieval_tags": [
+        "augment",
+        "rolldown",
+        "decision_speed"
+      ],
+      "exemplar_key": "demo-exemplar-053",
+      "document_source_key": "youtube_guide:demo0000004",
+      "creator": "Demo Coach A",
+      "source_span_text": "[1:30] Synthetic example 53: compare augment choice choices using augment rolldown decision_speed. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 53",
+      "rationale": "Synthetic augment choice explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "late_game_cap",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": "late_game",
+      "set_number": "17",
+      "start_seconds": 30,
+      "end_seconds": 40,
+      "retrieval_tags": [
+        "fast_nine",
+        "tempo",
+        "meta"
+      ],
+      "patch": "17.6",
+      "exemplar_key": "demo-exemplar-054",
+      "document_source_key": "youtube_guide:demo0000001",
+      "creator": "Demo Coach E",
+      "source_span_text": "[0:30] Synthetic example 54: compare late game cap choices using fast_nine tempo meta. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 54",
+      "rationale": "Synthetic late game cap explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "pivot_transition",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": "early_game",
+      "set_number": "17",
+      "start_seconds": 60,
+      "end_seconds": 70,
+      "retrieval_tags": [
+        "items",
+        "packages",
+        "direction"
+      ],
+      "patch": "17.6",
+      "exemplar_key": "demo-exemplar-055",
+      "document_source_key": "youtube_guide:demo0000001",
+      "creator": "Demo Coach E",
+      "source_span_text": "[1:00] Synthetic example 55: compare pivot transition choices using items packages direction. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 55",
+      "rationale": "Synthetic pivot transition explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "late_game_cap",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": "late_game",
+      "set_number": "17",
+      "start_seconds": 90,
+      "end_seconds": 100,
+      "retrieval_tags": [
+        "affordable_board",
+        "frontline",
+        "top_four"
+      ],
+      "patch": "17.6",
+      "exemplar_key": "demo-exemplar-056",
+      "document_source_key": "youtube_guide:demo0000001",
+      "creator": "Demo Coach E",
+      "source_span_text": "[1:30] Synthetic example 56: compare late game cap choices using affordable_board frontline top_four. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 56",
+      "rationale": "Synthetic late game cap explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "augment_choice",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": "mid_game",
+      "set_number": "17",
+      "start_seconds": 120,
+      "end_seconds": 130,
+      "retrieval_tags": [
+        "augment",
+        "items",
+        "frontline",
+        "backline"
+      ],
+      "patch": "17.6",
+      "exemplar_key": "demo-exemplar-057",
+      "document_source_key": "youtube_guide:demo0000001",
+      "creator": "Demo Coach E",
+      "source_span_text": "[2:00] Synthetic example 57: compare augment choice choices using augment items frontline backline. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 57",
+      "rationale": "Synthetic augment choice explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "data_interpretation",
+      "temporal_class": "durable_reasoning",
+      "stage": "general",
+      "start_seconds": 90,
+      "end_seconds": 100,
+      "retrieval_tags": [
+        "statistics",
+        "sample_size",
+        "delta"
+      ],
+      "exemplar_key": "demo-exemplar-058",
+      "document_source_key": "youtube_guide:demo0000002",
+      "creator": "Demo Coach E",
+      "source_span_text": "[1:30] Synthetic example 58: compare data interpretation choices using statistics sample_size delta. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 58",
+      "rationale": "Synthetic data interpretation explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "data_interpretation",
+      "temporal_class": "durable_reasoning",
+      "stage": "general",
+      "start_seconds": 120,
+      "end_seconds": 130,
+      "retrieval_tags": [
+        "statistics",
+        "filtering",
+        "bis"
+      ],
+      "exemplar_key": "demo-exemplar-059",
+      "document_source_key": "youtube_guide:demo0000002",
+      "creator": "Demo Coach E",
+      "source_span_text": "[2:00] Synthetic example 59: compare data interpretation choices using statistics filtering bis. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 59",
+      "rationale": "Synthetic data interpretation explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    },
+    {
+      "decision_family": "rolldown",
+      "temporal_class": "patch_sensitive_claim",
+      "stage": "mid_game",
+      "set_number": "18",
+      "start_seconds": 30,
+      "end_seconds": 40,
+      "retrieval_tags": [
+        "rolldown",
+        "flex",
+        "low_gold"
+      ],
+      "patch": "18.2",
+      "exemplar_key": "demo-exemplar-060",
+      "document_source_key": "youtube_guide:demo0000012",
+      "creator": "Demo Coach E",
+      "source_span_text": "[0:30] Synthetic example 60: compare rolldown choices using rolldown flex low_gold. This is fictional test evidence.",
+      "observed_state": {
+        "example": "fictional board"
+      },
+      "options": [
+        "Option A",
+        "Option B"
+      ],
+      "chosen_action": "Synthetic choice 60",
+      "rationale": "Synthetic rolldown explanation for software testing.",
+      "revision_conditions": [
+        "The fictional state changes."
+      ],
+      "objectives": [
+        "Demonstrate retrieval"
+      ],
+      "confidence": "high",
+      "ambiguity": "Invented fixture; no real match or speaker.",
+      "extraction_version": "synthetic-fixture-v1"
+    }
+  ]
+}

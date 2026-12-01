@@ -1,0 +1,30 @@
+{
+  "synthetic": true,
+  "clusters": [
+    {
+      "cluster_key": "scout-before-committing-components-set18-18.2",
+      "decision_principle": "Compare fictional scouting and item choices.",
+      "decision_family": "item_slam",
+      "temporal_class": "patch_sensitive_claim",
+      "set_number": "18",
+      "compatible_patches": [
+        "18.2",
+        "18.2b"
+      ],
+      "material_differences": "Two synthetic speakers choose different options.",
+      "extraction_version": "synthetic-fixture-v1",
+      "members": [
+        {
+          "exemplar_key": "demo-exemplar-003",
+          "stance": "conditional",
+          "conditions": "Fictional condition A."
+        },
+        {
+          "exemplar_key": "demo-exemplar-004",
+          "stance": "supports",
+          "conditions": "Fictional condition B."
+        }
+      ]
+    }
+  ]
+}

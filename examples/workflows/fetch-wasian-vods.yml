@@ -1,0 +1,74 @@
+name: Fetch Wasian VOD transcripts
+
+on:
+  workflow_dispatch:
+    inputs:
+      video_url:
+        description: "Optional YouTube VOD URL to ingest immediately"
+        required: false
+        type: string
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/fetch-wasian-vods.yml"
+      - "scripts/fetch_wasian_vods.py"
+      - "scripts/fetch_wasian_twitch.py"
+      - "requirements.txt"
+  schedule:
+    # Every 12 hours: 10:15 UTC and 22:15 UTC.
+    - cron: "15 10,22 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wasian-vod-transcript-cache
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate production database secret
+        shell: bash
+        env:
+          TACTICIAN_DATABASE_URL: ${{ secrets.TACTICIAN_DATABASE_URL }}
+        run: |
+          if [ -z "$TACTICIAN_DATABASE_URL" ]; then
+            echo "::error::TACTICIAN_DATABASE_URL is not configured"
+            exit 1
+          fi
+
+      - name: Align retry with current main
+        run: |
+          git fetch origin main
+          git checkout -B main origin/main
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Fetch recent YouTube VOD transcripts
+        env:
+          VIDEO_URL: ${{ inputs.video_url }}
+        run: python scripts/fetch_wasian_vods.py
+
+      - name: Probe recent Twitch VOD captions
+        run: python scripts/fetch_wasian_twitch.py
+
+      - name: Commit updated research data
+        run: |
+          git config user.name "tft-meta-research-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python scripts/publish_research_cache.py
+
+      - name: Ingest cached YouTube transcripts into Postgres
+        env:
+          TACTICIAN_DATABASE_URL: ${{ secrets.TACTICIAN_DATABASE_URL }}
+        run: python scripts/ingest_research.py --require-postgres --youtube-only

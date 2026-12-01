@@ -1,0 +1,146 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Tactician evidence retrieval",
+    "version": "0.12.0",
+    "description": "Read-only, source-faithful TFT evidence retrieval for a private ChatGPT GPT Action. Results are evidence, not recommendations."
+  },
+  "servers": [
+    {
+      "url": "https://tactician.example.com"
+    }
+  ],
+  "paths": {
+    "/evidence/bundle": {
+      "post": {
+        "operationId": "getEvidenceBundle",
+        "summary": "Retrieve source-diverse TFT evidence",
+        "description": "Search live Tactician evidence. Return the complete response unchanged, including source_coverage for requested types; use it to distinguish present-but-no-match from unavailable sources rather than inferring availability from omitted groups. Preserve raw source text, source IDs and URLs, Reddit parent and sibling context, VOD timestamps and deep links, TFTable metric and raw-record context, patch and freshness labels, and potentially conflicting sources. Do not treat the evidence as a synthesized answer.",
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EvidenceBundleRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Unmodified evidence bundle. Each item includes authoritative raw evidence, provenance, direct URL, source-specific metadata, surrounding context, patch and freshness information. Sources may disagree.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["query", "answer_status", "filters", "total_items", "groups", "source_coverage"],
+                  "properties": {
+                    "query": {"type": "string"},
+                    "answer_status": {"type": "string", "enum": ["evidence_ready", "insufficient_evidence"]},
+                    "filters": {"type": "object", "additionalProperties": true},
+                    "per_source_limit": {"type": "integer"},
+                    "per_document_limit": {"type": "integer"},
+                    "total_items": {"type": "integer"},
+                    "source_coverage": {
+                      "type": "array",
+                      "description": "One status per requested source type; no_matches means documents exist but query/filters matched none, while source_unavailable means no documents of that type exist.",
+                      "items": {
+                        "type": "object",
+                        "required": ["source_type", "status"],
+                        "properties": {
+                          "source_type": {"type": "string"},
+                          "status": {"type": "string", "enum": ["matched", "no_matches", "source_unavailable"]}
+                        }
+                      }
+                    },
+                    "groups": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": ["evidence_class", "source_type", "items"],
+                        "properties": {
+                          "evidence_class": {"type": "string"},
+                          "source_type": {"type": "string"},
+                          "items": {
+                            "type": "array",
+                            "description": "Full evidence items; do not strip unit, document, context, direct_url, freshness, or source metadata.",
+                            "items": {"type": "object", "additionalProperties": true}
+                          }
+                        },
+                        "additionalProperties": true
+                      }
+                    },
+                    "note": {"type": "string"}
+                  },
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {"description": "Missing or invalid bearer token."},
+          "422": {"description": "Invalid query or filter, including a since timestamp without a timezone."},
+          "503": {"description": "Backend authentication is not configured."}
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "EvidenceBundleRequest": {
+        "type": "object",
+        "required": ["query"],
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 1000,
+            "description": "The TFT question or search terms."
+          },
+          "patch": {
+            "type": "string",
+            "description": "Exact patch, for example 18.3. Unknown-patch evidence remains labeled unknown."
+          },
+          "source_types": {
+            "type": "array",
+            "maxItems": 12,
+            "items": {"type": "string"},
+            "description": "Optional exact source types, such as reddit_thread, youtube_vod, twitch_vod, or tftable_stats."
+          },
+          "source_name": {"type": "string"},
+          "player": {"type": "string"},
+          "region": {"type": "string"},
+          "since": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Earliest source timestamp, with an explicit timezone offset."
+          },
+          "max_age_days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 365,
+            "description": "Relative recency cutoff. When combined with since, the later cutoff applies."
+          },
+          "per_source_limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "default": 3,
+            "description": "Maximum hits per source type. The API also caps hits at two per document."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}
